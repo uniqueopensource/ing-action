@@ -1,10 +1,10 @@
 # UniqueOSS ING Manifest Check
 
-A candidate GitHub composite action for ING 0.1.2. It validates one explicitly selected local `.ing` manifest and, optionally, verifies the structure and checksum of one existing local JSON snapshot. It does not capture snapshots, execute tasks, plan changes, scan a repository, read the artifacts named in a manifest, regenerate files, post comments, or change repository state.
+A GitHub composite action for ING 0.1.2, available on GitHub Marketplace as a pre-release. It validates one explicitly selected local `.ing` manifest and, optionally, verifies the structure and checksum of one existing local JSON snapshot. It does not capture snapshots, execute tasks, plan changes, scan a repository, read the artifacts named in a manifest, regenerate files, post comments, or change repository state.
 
 ## Example
 
-This is a **local candidate**, not a currently published Marketplace listing. Once this action has passed the hosted qualification matrix and been released in an official action repository, use its exact reviewed commit SHA. Example syntax (the placeholder must be replaced by an actual SHA):
+Use the exact tested commit SHA in your workflow. The same commit is tagged `v0.1.2`.
 
 ```yaml
 permissions:
@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065b
         with:
           python-version: '3.12'
-      - uses: uniqueopensource/ing-action@REVIEWED_COMMIT_SHA
+      - uses: uniqueopensource/ing-action@1ccf114e36b4d317d751667b920a3d5c59d18996
         with:
           manifest: examples/report/work.ing
           snapshot: evidence/baseline.json # optional
@@ -43,12 +43,15 @@ The only planned network retrieval is the fixed official ING 0.1.2 wheel from Py
 
 ## Qualification and distribution
 
-Local tests use synthetic documents and the actual published wheel. Hosted testing of the composite metadata and execution on Ubuntu, Windows and macOS remains pending.
+The [hosted qualification run](https://github.com/uniqueopensource/ing-action/actions/runs/51346222673) passed all three jobs at the exact released commit `1ccf114e36b4d317d751667b920a3d5c59d18996`. Tests use synthetic documents and the actual published wheel. Ubuntu and macOS passed all five unit tests; Windows passed four tests with one symlink test skipped because the runner lacked symlink creation privileges. The composite action's positive validation and expected rejection of malformed input passed on each platform. These checks do not constitute independent security certification.
 
 - Official ING release: https://github.com/uniqueopensource/ING/releases/tag/v0.1.2
 - Official package: https://pypi.org/project/uniqueoss-ing/0.1.2/
 - SHA-256 of public wheel: `f48163307302a6386db11196866b06b0d1dabfc4457db69924554188f0e2c9c0`
 
-Marketplace publication requires a public action repository with one root metadata file, a unique Marketplace-compatible action name, acceptance of the Marketplace Developer Agreement by an authorized owner, a tagged release and 2FA. Check the current official instructions: https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace. A dedicated action-only repository (proposed: `uniqueopensource/ing-action`) avoids mixing the main application's release lifecycle with the action's packaging. No permissions, agreements, tags, release assets or Marketplace listing have been created for this candidate.
+- GitHub Marketplace (pre-release): https://github.com/marketplace/actions/uniqueoss-ing-manifest-check
+- Action release: https://github.com/uniqueopensource/ing-action/releases/tag/v0.1.2
+
+This repository contains the dedicated action only. Its published tag identifies the tested source.
 
 Apache-2.0; see LICENSE.
