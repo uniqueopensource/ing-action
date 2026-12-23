@@ -1,0 +1,48 @@
+name: ING action qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065b
+        with:
+          python-version: '3.12'
+      - name: Unit and integration tests
+        run: python -B tests/test_check.py -v
+      - name: Prepare the synthetic local manifest and snapshot
+        run: python -B tests/make_fixture.py
+      - name: Verify actual composite action metadata and behavior
+        id: positive
+        uses: ./
+        with:
+          manifest: .qualification-fixtures/fixture.ing
+          snapshot: .qualification-fixtures/baseline.json
+      - name: Rejection of malformed document
+        id: invalid
+        continue-on-error: true
+        uses: ./
+        with:
+          manifest: .qualification-fixtures/invalid.ing
+      - name: Assert the exact composite step results
+        shell: python -I {0}
+        env:
+          RESULT_MANIFEST: ${{ steps.positive.outputs.manifest-status }}
+          RESULT_SNAPSHOT: ${{ steps.positive.outputs.snapshot-status }}
+          INVALID_OUTCOME: ${{ steps.invalid.outcome }}
+        run: |
+          import os
+          assert os.environ["RESULT_MANIFEST"] == "valid"
+          assert os.environ["RESULT_SNAPSHOT"] == "checksum-and-structure-valid"
+          assert os.environ["INVALID_OUTCOME"] == "failure"
+          print("Composite action results verified.")

@@ -1,0 +1,1 @@
+uniqueoss-ing @ https://files.pythonhosted.org/packages/f1/db/d4b702ce98ada2d4cca68d6c84e722459323ee92163114ca37b027c4761c/uniqueoss_ing-0.1.2-py3-none-any.whl --hash=sha256:f48163307302a6386db11196866b06b0d1dabfc4457db69924554188f0e2c9c0

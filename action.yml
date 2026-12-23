@@ -1,0 +1,36 @@
+name: UniqueOSS ING Manifest Check
+description: Validate an explicitly selected ING manifest and optionally check a snapshot checksum offline.
+author: UniqueOSS
+branding:
+  icon: check-square
+  color: gray-dark
+inputs:
+  manifest:
+    description: Required, workspace-relative POSIX path to a local .ing manifest.
+    required: true
+  snapshot:
+    description: Optional, workspace-relative POSIX path to a local .json snapshot.
+    required: false
+    default: ''
+outputs:
+  manifest-status:
+    description: valid when the selected manifest passes ING validation.
+    value: ${{ steps.check.outputs.manifest-status }}
+  snapshot-status:
+    description: checksum-and-structure-valid or not-checked. This does not establish authenticity.
+    value: ${{ steps.check.outputs.snapshot-status }}
+runs:
+  using: composite
+  steps:
+    - name: Check selected ING documents
+      id: check
+      shell: python -I {0}
+      env:
+        ING_ACTION_PATH: ${{ github.action_path }}
+        ING_SELECTED_MANIFEST: ${{ inputs.manifest }}
+        ING_SELECTED_SNAPSHOT: ${{ inputs.snapshot }}
+      run: |
+        import os
+        import runpy
+        from pathlib import Path
+        runpy.run_path(str(Path(os.environ["ING_ACTION_PATH"]) / "check.py"), run_name="__main__")
