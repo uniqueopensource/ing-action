@@ -1,4 +1,29 @@
-# UniqueOSS ING Manifest Check
+<div align="center">
+
+<h1>ING Manifest Check</h1>
+
+**Validate ING manifests and saved evidence in GitHub Actions.**
+
+[Website](https://uniqueoss.com) · [Releases](https://github.com/uniqueopensource/ing-action/releases) · [Issues](https://github.com/uniqueopensource/ing-action/issues)
+
+[![GitHub stars](https://img.shields.io/github/stars/uniqueopensource/ing-action?logo=github&label=stars&color=F5B301)](https://github.com/uniqueopensource/ing-action/stargazers)
+[![License](https://img.shields.io/badge/license-Apache%202.0-2EA44F)](LICENSE)
+
+</div>
+
+Run one of these in your repository. It saves the workflow, ready for you to edit.
+
+**Windows (PowerShell)**
+
+```powershell
+New-Item -ItemType Directory -Force .github/workflows | Out-Null; irm https://raw.githubusercontent.com/uniqueopensource/ing-action/main/docs/workflow.yml -OutFile .github/workflows/ing.yml
+```
+
+**macOS and Linux (Terminal)**
+
+```sh
+curl -fsSL --create-dirs -o .github/workflows/ing.yml https://raw.githubusercontent.com/uniqueopensource/ing-action/main/docs/workflow.yml
+```
 
 A GitHub composite action for ING 0.1.2, available on GitHub Marketplace as a pre-release. It validates one explicitly selected local `.ing` manifest and, optionally, verifies the structure and checksum of one existing local JSON snapshot. It does not capture snapshots, execute tasks, plan changes, scan a repository, read the artifacts named in a manifest, regenerate files, post comments, or change repository state.
 
